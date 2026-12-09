@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Organitza les tasques de casa i guanya punts per les teves recompenses.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Tasques de Casa</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">✓</div>
+      <div><h1>Tasques de Casa</h1><p>Una mica cada dia!</p></div>
+    </div>
+    <button id="themeToggle" class="icon-button" aria-label="Canvia el tema" title="Canvia el tema">🌙</button>
+  </header>
+
+  <main>
+    <section class="summary-grid">
+      <article class="summary-card balance-card">
+        <span class="summary-label">Els teus punts</span>
+        <strong id="pointsBalance">0</strong>
+        <span class="summary-foot">punts acumulats</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Tasques d'avui</span>
+        <strong id="tasksProgress">0/0</strong>
+        <span class="summary-foot" id="progressCaption">Encara no n'has completat cap</span>
+      </article>
+    </section>
+
+    <nav class="tabs" aria-label="Navegació principal">
+      <button class="tab active" data-page="tasks">Tasques</button>
+      <button class="tab" data-page="shop">Botiga</button>
+      <button class="tab" data-page="history">Historial</button>
+    </nav>
+
+    <section id="tasksPage" class="page active">
+      <div class="section-heading">
+        <div><h2>Les tasques d'avui</h2><p id="todayLabel"></p></div>
+        <span id="dayBadge" class="day-badge"></span>
+      </div>
+      <div id="timeNotice" class="notice"></div>
+      <div id="taskGroups"></div>
+    </section>
+
+    <section id="shopPage" class="page">
+      <div class="section-heading"><div><h2>Botiga de recompenses</h2><p>Canvia els teus punts per recompenses.</p></div></div>
+      <div class="shop-grid">
+        <article class="reward-card">
+          <div class="reward-emoji">🎮</div><div class="reward-info"><h3>30 minuts de PlayStation</h3><p>Només entre setmana · 1 cop per setmana</p></div>
+          <div class="reward-bottom"><strong>500 punts</strong><button class="buy-button" data-reward="ps30">Bescanvia</button></div>
+        </article>
+        <article class="reward-card">
+          <div class="reward-emoji">🕹️</div><div class="reward-info"><h3>1 hora de PlayStation</h3><p>Disponible qualsevol dia</p></div>
+          <div class="reward-bottom"><strong>400 punts</strong><button class="buy-button" data-reward="ps60">Bescanvia</button></div>
+        </article>
+        <article class="reward-card">
+          <div class="reward-emoji">🎮</div><div class="reward-info"><h3>3 hores de PlayStation</h3><p>Disponible qualsevol dia</p></div>
+          <div class="reward-bottom"><strong>800 punts</strong><button class="buy-button" data-reward="ps180">Bescanvia</button></div>
+        </article>
+        <article class="reward-card">
+          <div class="reward-emoji">🎁</div><div class="reward-info"><h3>Producte de 25 €</h3><p>Només 1 compra per mes</p></div>
+          <div class="reward-bottom"><strong>2.000 punts</strong><button class="buy-button" data-reward="product25">Bescanvia</button></div>
+        </article>
+      </div>
+      <p class="shop-note">Les compres es descompten automàticament del saldo i queden guardades a l'historial.</p>
+    </section>
+
+    <section id="historyPage" class="page">
+      <div class="section-heading"><div><h2>Historial de moviments</h2><p>Consulta els punts guanyats i gastats.</p></div></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer>Les tasques són fixes i es reinicien cada dia. Les dades es guarden en aquest dispositiu.</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
