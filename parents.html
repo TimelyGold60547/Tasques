@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ca">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111827">
+<title>Panell dels pares · Tasques de Casa</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="shell">
+<header class="topbar"><div><div class="eyebrow">ADMINISTRACIÓ FAMILIAR</div><h1>Panell dels pares</h1></div><button id="logout" class="secondary hidden">Tancar sessió</button></header>
+<section id="loginPanel" class="panel narrow"><h2>Iniciar sessió</h2><form id="loginForm" class="stack">
+<label>Correu electrònic<input id="email" type="email" required></label><label>Contrasenya<input id="password" type="password" required></label><button class="primary">Entrar</button><p id="loginMessage" class="message"></p></form></section>
+<section id="parentPanel" class="hidden">
+<div class="stats"><article class="stat"><span>Punts de Jan</span><strong id="janPoints">—</strong></article><article class="stat"><span>Punts de Nil</span><strong id="nilPoints">—</strong></article></div>
+<section class="panel"><h2>Modificar punts</h2><form id="adjustForm" class="form-grid">
+<label>Infant<select id="adjustChild"><option value="jan">Jan</option><option value="nil">Nil</option></select></label>
+<label>Punts (positiu o negatiu)<input id="adjustAmount" type="number" step="1" required></label>
+<label class="wide">Motiu<input id="adjustDescription" required placeholder="Ex.: ajuda extra a casa"></label>
+<button class="primary wide">Aplicar canvi</button><p id="adjustMessage" class="message wide"></p></form></section>
+<section class="panel"><h2>Gestionar tasques</h2><form id="taskForm" class="form-grid">
+<input id="taskId" type="hidden">
+<label class="wide">Nom de la tasca<input id="taskTitle" required></label>
+<label>Punts<input id="taskPoints" type="number" min="1" required></label>
+<label>Dies<select id="taskDays"><option value="all">Cada dia (amb horari entre setmana)</option><option value="weekdays">Només entre setmana</option><option value="weekends">Només cap de setmana</option></select></label>
+<label>Hora d'inici<input id="taskStart" type="time"></label><label>Hora de finalització<input id="taskEnd" type="time"></label>
+<div class="wide actions"><button class="primary">Desar tasca</button><button type="button" id="clearTask" class="secondary">Netejar</button></div><p id="taskMessage" class="message wide"></p></form>
+<div id="taskAdminList" class="history"></div></section>
+<section class="panel"><h2>Notificacions de recompenses</h2><div id="notifications" class="history"></div></section>
+<section class="panel"><h2>Historial familiar</h2><div id="familyHistory" class="history"></div></section>
+</section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="shared.js"></script><script src="parents.js"></script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js').catch(console.error);}</script></body></html>

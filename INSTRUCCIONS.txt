@@ -1,0 +1,35 @@
+TASQUES DE CASA - VERSIÓ SUPABASE
+
+1) Configura supabase-config.js:
+   - Enganxa el Project URL.
+   - Enganxa la Publishable key.
+   No hi posis mai una Secret key ni una service_role key.
+
+2) Pujar TOTS els fitxers d'aquesta carpeta al repositori GitHub Pages,
+   substituint els fitxers antics. Mantén els noms dels fitxers.
+
+3) L'adreça de l'app infantil és index.html.
+   L'adreça del panell de pares és parents.html.
+
+4) Els quatre usuaris ja s'han de trobar a Supabase Authentication > Users
+   i a public.profiles, amb els rols parent/child que ja has assignat.
+
+5) La base de dades ha d'haver executat el SQL de configuració anterior.
+   Les funcions RPC complete_task, redeem_reward i parent_adjust_points
+   són necessàries per canviar punts de manera controlada.
+
+IMPORTANT - ABANS DE FER SERVIR:
+- Prova primer amb comptes de prova i pocs punts.
+- A Supabase, comprova que RLS està activat a totes les taules.
+- No publiquis mai cap secret/service_role key.
+- Aquesta versió implementa notificacions dins del panell mentre està obert.
+  Les notificacions push amb l'app tancada requereixen una configuració
+  addicional de push notifications i un servei de servidor.
+- La interfície permet als pares editar i activar/desactivar tasques.
+  No esborra tasques antigues perquè l'historial en conserva les referències.
+- Per protegir els límits de tasques diàries i recompenses, les funcions SQL
+  són les que validen els bescanvis. La tasca només es pot completar un cop
+  al dia segons la restricció única de la base de dades.
+- Per a la sincronització, les taules children, tasks, task_completions,
+  transactions, reward_redemptions i notifications han d'estar a la
+  publicació supabase_realtime.
